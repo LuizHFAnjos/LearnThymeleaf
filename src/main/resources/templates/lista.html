@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuários</title>
+</head>
+<body>
+<h1>Usuários Cadastrados</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+    </tr>
+    <tr th:each="u : ${usuarios}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.nome}"></td>
+        <td th:text="${u.email}"></td>
+        <td>
+            <a th:href="@{/usuarios/deletar/{id}(id=${u.id})}">Deletar</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/cadastro}">Cadastrar novo usuário</a>
+</body>
+</html>
